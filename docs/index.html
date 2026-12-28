@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Wu · Warline Studio — Senior Software &amp; Tools Engineer</title>
+  <meta name="description" content="Senior Software &amp; Tools Engineer specializing in Chrome MV3 extensions, Go &amp; Python utilities, Blender Python add-ons, and Unreal Engine 5 C++/Blueprint plugins." />
+  <meta property="og:title" content="Michael Wu · Warline Studio — Senior Software &amp; Tools Engineer" />
+  <meta property="og:description" content="Custom Chrome MV3 extensions, Go/Python utilities, Blender Python add-ons, and Unreal Engine 5 C++/Blueprint plugins." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://michaelwuwar.github.io/portfolio/" />
+  <style>
+    :root {
+      --bg: #080d18;
+      --bg-elev: #0f1729;
+      --bg-card: #121c31;
+      --bg-card-hover: #17233d;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --accent: #14b8a6;
+      --accent-soft: #5eead4;
+      --accent-dim: rgba(20, 184, 166, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: #fcd34d;
+      --blue: #3b82f6;
+      --blue-soft: #93c5fd;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --maxw: 1120px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(900px 520px at 82% -5%, rgba(20, 184, 166, 0.14), transparent 60%),
+        radial-gradient(720px 440px at 10% 18%, rgba(59, 130, 246, 0.10), transparent 60%),
+        radial-gradient(rgba(148, 163, 184, 0.10) 1px, transparent 1px);
+      background-size: auto, auto, 32px 32px;
+      background-position: top right, top left, 0 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(8, 13, 24, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.02rem;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #06101c;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 0 24px rgba(20, 184, 166, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      transition: color 0.16s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      color: var(--accent-soft) !important;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    .nav-cta:hover {
+      background: rgba(20, 184, 166, 0.24);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 86px 0 64px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(20, 184, 166, 0.38);
+      color: var(--accent-soft);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .hero h1 {
+      margin: 0 0 20px;
+      font-size: clamp(2.15rem, 4.8vw, 3.55rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 840px;
+    }
+
+    .hero h1 .hl {
+      background: linear-gradient(95deg, #5eead4 0%, #38bdf8 60%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      margin: 0 0 32px;
+      max-width: 700px;
+      font-size: 1.12rem;
+      color: var(--text-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #05131c;
+      box-shadow: 0 10px 28px rgba(20, 184, 166, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: #2dd4bf;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(148, 163, 184, 0.5);
+    }
+
+    .btn-gumroad {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: var(--amber-soft);
+    }
+
+    .btn-gumroad:hover {
+      background: rgba(245, 158, 11, 0.2);
+    }
+
+    .stack-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stack-chip {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(15, 23, 41, 0.9);
+      border: 1px solid var(--border);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-soft);
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-sub {
+      margin: 8px 0 0;
+      color: var(--text-muted);
+      max-width: 620px;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent-dim);
+      border-color: rgba(20, 184, 166, 0.55);
+      color: var(--accent-soft);
+    }
+
+    /* Project Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-group h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card-role {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent-soft);
+      margin-top: 4px;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: rgba(8, 13, 24, 0.65);
+      color: var(--text-soft);
+    }
+
+    .badge-pro {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--amber-soft);
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .card-facts {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.89rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(8, 13, 24, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 41, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .link-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-soft);
+    }
+
+    .link-pill-primary {
+      background: var(--accent-dim);
+      border-color: rgba(20, 184, 166, 0.45);
+      color: var(--accent-soft);
+    }
+
+    .link-pill-amber {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: var(--amber-soft);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: linear-gradient(180deg, rgba(18, 28, 49, 0.92), rgba(13, 20, 36, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-head h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .price-anchor {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-soft);
+      background: var(--accent-dim);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Principles Strip */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .principle {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+    }
+
+    .principle h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .principle p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Gumroad Spotlight */
+    .spotlight {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.14), rgba(245, 158, 11, 0.10) 58%, rgba(18, 28, 49, 0.95));
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .spotlight-copy {
+      max-width: 640px;
+    }
+
+    .spotlight h3 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .spotlight p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 0.96rem;
+    }
+
+    .spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-meta {
+      max-width: 600px;
+    }
+
+    .contact-meta h2 {
+      margin-bottom: 10px;
+    }
+
+    .contact-meta p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent-soft);
+      min-height: 1.2em;
+      margin-top: 8px;
+    }
+
+    footer {
+      padding: 34px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .project-grid,
+      .services-grid,
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .hero {
+        padding: 58px 0 44px;
+      }
+
+      .contact-box,
+      .spotlight {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Warline Studio Home">
+        <span class="brand-mark">MW</span>
+        <span>Michael Wu <span style="color: var(--text-muted); font-weight: 500;">/ Warline Studio</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#store">Store</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="mailto:warlinestudio@gmail.com">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Available for Remote Freelance &amp; Custom Tool Builds ($45/hr · Fixed-Price Milestones)</span>
+        </div>
+
+        <h1>
+          Senior Software &amp; Tools Engineer building
+          <span class="hl">fast, local-first tools, browser extensions &amp; game pipelines</span>.
+        </h1>
+
+        <p class="hero-lead">
+          I design and ship clean, low-dependency engineering tools—from Chrome Manifest V3 extensions and Go/Python desktop utilities to Blender Python (<code>bpy</code>) add-ons and Unreal Engine 5 C++/Blueprint plugins.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:warlinestudio@gmail.com?subject=Project%20Inquiry%20-%20Warline%20Studio">
+            Email warlinestudio@gmail.com
+          </a>
+          <a class="btn btn-secondary" href="#projects">
+            Explore 4 Shipped Projects
+          </a>
+          <a class="btn btn-gumroad" href="https://warlinestudio.gumroad.com/l/threadvault-pro" target="_blank" rel="noopener noreferrer">
+            Gumroad Store · ThreadVault Pro
+          </a>
+        </div>
+
+        <div class="stack-strip" aria-label="Core Technical Stack">
+          <span class="stack-chip">Chrome MV3 / Vanilla JS</span>
+          <span class="stack-chip">Go (CLI &amp; Embedded WebUI)</span>
+          <span class="stack-chip">Python / Automation</span>
+          <span class="stack-chip">Unreal Engine 5 (C++ / BP)</span>
+          <span class="stack-chip">Blender Python (bpy)</span>
+          <span class="stack-chip">Linux / Systemd / NAS</span>
+          <span class="stack-chip">Lua / Game Modding</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shipped Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Verified Public Work</p>
+            <h2>Shipped Open-Source &amp; Commercial Tools</h2>
+            <p class="section-sub">
+              Every project below links directly to public GitHub source code, build/test instructions, or a live interactive release.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (4)</button>
+            <button type="button" class="filter-btn" data-filter="browser" aria-pressed="false">Browser &amp; Media</button>
+            <button type="button" class="filter-btn" data-filter="go" aria-pressed="false">Go &amp; Storage</button>
+          </div>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+          <!-- ThreadVault -->
+          <article class="card" data-category="browser">
+            <div class="card-top">
+              <div class="card-title-group">
+                <h3>ThreadVault</h3>
+                <div class="card-role">Chrome Manifest V3 Extension · Live Product</div>
+              </div>
+              <span class="badge badge-pro">Free + Pro ($14.99)</span>
+            </div>
+            <p class="card-desc">
+              6-in-1 local AI chat outline navigator and clean exporter supporting ChatGPT, Claude, Gemini, DeepSeek, Perplexity, and Google NotebookLM—100% locally in the browser.
+            </p>
+            <ul class="card-facts">
+              <li>Floating thread outline with instant prompt search and single-turn Markdown copy.</li>
+              <li>Clean Markdown (preserving code languages, tables &amp; KaTeX), Obsidian YAML, JSON archive, NotebookLM source packs &amp; 3-theme vector PDF export.</li>
+              <li>Strict privacy: no <code>&lt;all_urls&gt;</code> permission, automated Node test suite &amp; reproducible Python release packaging.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Chrome MV3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">DOM Parsing</span>
+              <span class="tag">Local-First</span>
+            </div>
+            <div class="card-links">
+              <a class="link-pill link-pill-primary" href="https://michaelwuwar.github.io/ThreadVault/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              <a class="link-pill" href="https://github.com/michaelwuwar/ThreadVault" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>
+              <a class="link-pill link-pill-amber" href="https://warlinestudio.gumroad.com/l/threadvault-pro" target="_blank" rel="noopener noreferrer">Gumroad Pro ↗</a>
+            </div>
+          </article>
+
+          <!-- VaultTrim -->
+          <article class="card" data-category="go">
+            <div class="card-top">
+              <div class="card-title-group">
+                <h3>VaultTrim</h3>
+                <div class="card-role">Go Systems Utility · Linux / TerraMaster TOS 7</div>
+              </div>
+              <span class="badge">x86_64 &amp; ARM64</span>
+            </div>
+            <p class="card-desc">
+              Read-only NAS storage hotspot analyzer and three-stage SHA-256 exact duplicate file auditor designed to minimize disk I/O with zero false positives.
+            </p>
+            <ul class="card-facts">
+              <li>3-stage dedup pipeline: size grouping → 4 KiB head+tail partial SHA-256 → full streaming SHA-256 verification.</li>
+              <li>Ranks heaviest directories, extensions, largest files, and configurable stale files with CSV/JSON cleanup review exports.</li>
+              <li>Hardened non-root systemd service (<code>ProtectSystem=strict</code>) over Unix domain sockets with zero open TCP ports.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Go</span>
+              <span class="tag">SHA-256</span>
+              <span class="tag">Linux / systemd</span>
+              <span class="tag">Read-Only</span>
+            </div>
+            <div class="card-links">
+              <a class="link-pill link-pill-primary" href="https://github.com/michaelwuwar/VaultTrim" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>
+            </div>
+          </article>
+
+          <!-- FrameLedger -->
+          <article class="card" data-category="go">
+            <div class="card-top">
+              <div class="card-title-group">
+                <h3>FrameLedger</h3>
+                <div class="card-role">Go CLI + Embedded WebUI + Portable Offline HTML</div>
+              </div>
+              <span class="badge">MIT Licensed</span>
+            </div>
+            <p class="card-desc">
+              Read-only photo RAW/JPEG/XMP backup reconciliation utility that verifies what made it off the memory card—flagging missing originals, orphaned sidecars, silent overwrites, and rename candidates.
+            </p>
+            <ul class="card-facts">
+              <li>Ships in three editions: standard-library Go CLI (Linux/Windows), native TOS 7 NAS WebUI package, and zero-install offline HTML.</li>
+              <li>Quick path-and-size pass or full SHA-256 content verification with structured JSON/CSV review reports.</li>
+              <li>Deterministic scriptable exit codes (<code>0</code> clean, <code>1</code> review needed, <code>2</code> incomplete/error) for automated backup pipelines.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Go</span>
+              <span class="tag">Embedded WebUI</span>
+              <span class="tag">Offline HTML</span>
+              <span class="tag">Data Integrity</span>
+            </div>
+            <div class="card-links">
+              <a class="link-pill link-pill-primary" href="https://github.com/michaelwuwar/FrameLedger" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>
+            </div>
+          </article>
+
+          <!-- CueWeir -->
+          <article class="card" data-category="browser go">
+            <div class="card-top">
+              <div class="card-title-group">
+                <h3>CueWeir</h3>
+                <div class="card-role">Zero-Dependency JS Engine + Optional Go Backend</div>
+              </div>
+              <span class="badge">Offline-First</span>
+            </div>
+            <p class="card-desc">
+              Zero-dependency subtitle timing, frame-rate drift correction, and bilingual SRT/WebVTT alignment editor with local video preview and zero video re-encoding.
+            </p>
+            <ul class="card-facts">
+              <li>Playhead sync offsets, multi-point piecewise drift interpolation, exact fractional FPS scaling (23.976 / 29.97), and timing-based bilingual merging.</li>
+              <li>Runs completely offline from a single portable HTML file (up to 8 MiB / 50,000 cues) plus an optional read-only Go Unix-socket subtitle library backend.</li>
+              <li>Covered by automated Node core tests, Python portable bundler tests, and Go backend tests.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Vanilla JS</span>
+              <span class="tag">Go Backend</span>
+              <span class="tag">SRT / WebVTT</span>
+              <span class="tag">Media Tools</span>
+            </div>
+            <div class="card-links">
+              <a class="link-pill link-pill-primary" href="https://github.com/michaelwuwar/CueWeir" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Services</p>
+            <h2>Focused, Productized Engineering Services</h2>
+            <p class="section-sub">
+              Clear scope, runnable early milestones, clean commented source code, and zero black-box lock-in. Available for direct contracts, Upwork, or Fiverr.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-head">
+              <h3>Custom Chrome MV3 Extensions</h3>
+              <span class="price-anchor">From $75</span>
+            </div>
+            <p>
+              AI workflow helpers, resilient DOM scrapers, Markdown/CSV/JSON/PDF exporters, Shadow DOM overlays, Chrome Side Panels, and MV2→MV3 migrations built with least-privilege permissions for smooth Chrome Web Store approval.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-head">
+              <h3>Blender Python (bpy) Add-ons &amp; 3D Pipelines</h3>
+              <span class="price-anchor">From $60</span>
+            </div>
+            <p>
+              Installable N-Panel add-ons, rigging and weight-paint helpers, mesh/UV/LOD QA validators, headless CLI batch scripts, and automated FBX/glTF export pipelines targeting Unreal Engine 5 and Unity (Blender 3.6–4.x).
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-head">
+              <h3>Unreal Engine 5 C++ &amp; Blueprint Plugins</h3>
+              <span class="price-anchor">From $120</span>
+            </div>
+            <p>
+              Modular <code>.uplugin</code> packages, Blueprint Function Libraries, Subsystems, Editor Utility Widgets, and asset batch tools with strict Runtime/Editor <code>Build.cs</code> separation so packaged builds succeed cleanly.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-head">
+              <h3>Go &amp; Python Automation / Desktop Utilities</h3>
+              <span class="price-anchor">From $150</span>
+            </div>
+            <p>
+              Cross-platform single-binary CLIs, embedded WebUIs, file/NAS integrity auditors, batch media processors, and zero-dependency offline web tools backed by deterministic test suites and clean documentation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Principles -->
+    <section style="padding-top: 12px;">
+      <div class="container">
+        <div class="principles-grid">
+          <div class="principle">
+            <h3>Safety &amp; Local-First Design</h3>
+            <p>Tools default to read-only auditing, least-privilege browser permissions, and local processing—never uploading private user data unnecessarily.</p>
+          </div>
+          <div class="principle">
+            <h3>Reproducible Tests &amp; Builds</h3>
+            <p>Deliverables ship with automated verification commands (<code>node --test</code>, <code>go test</code>, build/packaging scripts) and clean Git-ready source.</p>
+          </div>
+          <div class="principle">
+            <h3>Fast Async Communication</h3>
+            <p>Written scope confirmation upfront, early runnable vertical slices, and clear handoff docs tailored for distributed US, EU, and APAC teams.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gumroad Store Highlight -->
+    <section id="store">
+      <div class="container">
+        <div class="spotlight">
+          <div class="spotlight-copy">
+            <p class="eyebrow" style="color: var(--amber-soft);">Direct Software Store</p>
+            <h3>ThreadVault Lifetime Pro — One-Time Purchase, Zero Subscriptions</h3>
+            <p>
+              Unlock selective turn picking, Obsidian/Notion YAML frontmatter, 3-theme vector PDF printing, JSON archives, and NotebookLM source packs across 6 AI platforms for a single $14.99 license.
+            </p>
+          </div>
+          <div class="spotlight-actions">
+            <a class="btn btn-primary" href="https://warlinestudio.gumroad.com/l/threadvault-pro" target="_blank" rel="noopener noreferrer">
+              Buy on Gumroad ($14.99) ↗
+            </a>
+            <a class="btn btn-secondary" href="https://michaelwuwar.github.io/ThreadVault/" target="_blank" rel="noopener noreferrer">
+              Try Live Demo ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-meta">
+            <p class="eyebrow">Start a Project</p>
+            <h2>Have a tool, plugin, or workflow you want built?</h2>
+            <p>
+              Send a short summary of your target platform, inputs, and desired output. I reply with a clear technical approach, fixed-price milestone estimate, and realistic timeline.
+            </p>
+            <div id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></div>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:warlinestudio@gmail.com?subject=Freelance%20Engineering%20Inquiry">
+              warlinestudio@gmail.com
+            </a>
+            <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-email="warlinestudio@gmail.com">
+              Copy Email
+            </button>
+            <a class="btn btn-secondary" href="https://github.com/michaelwuwar" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year">2026</span> Michael Wu · Warline Studio. Built as zero-dependency static HTML/CSS/JS.</div>
+      <div class="footer-links">
+        <a href="https://github.com/michaelwuwar" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://warlinestudio.gumroad.com/l/threadvault-pro" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+        <a href="https://michaelwuwar.github.io/ThreadVault/" target="_blank" rel="noopener noreferrer">ThreadVault Demo</a>
+        <a href="mailto:warlinestudio@gmail.com">warlinestudio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Dynamic copyright year
+      var yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Project category filter
+      var filterButtons = document.querySelectorAll(".filter-btn");
+      var projectCards = document.querySelectorAll("#projectGrid .card");
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-filter") || "all";
+          filterButtons.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          projectCards.forEach(function (card) {
+            var cats = (card.getAttribute("data-category") || "").split(/\s+/);
+            var visible = target === "all" || cats.indexOf(target) !== -1;
+            card.classList.toggle("hidden", !visible);
+          });
+        });
+      });
+
+      // One-click email copy with accessible fallback
+      var copyBtn = document.getElementById("copyEmailBtn");
+      var feedback = document.getElementById("copyFeedback");
+      if (copyBtn && feedback) {
+        copyBtn.addEventListener("click", function () {
+          var email = copyBtn.getAttribute("data-email") || "warlinestudio@gmail.com";
+          var showSuccess = function () {
+            feedback.textContent = "Copied " + email + " to clipboard.";
+            copyBtn.textContent = "Copied!";
+            window.setTimeout(function () {
+              copyBtn.textContent = "Copy Email";
+            }, 2200);
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(showSuccess, function () {
+              feedback.textContent = "Email: " + email;
+            });
+          } else {
+            var tmp = document.createElement("textarea");
+            tmp.value = email;
+            tmp.setAttribute("readonly", "");
+            tmp.style.position = "absolute";
+            tmp.style.left = "-9999px";
+            document.body.appendChild(tmp);
+            tmp.select();
+            try {
+              document.execCommand("copy");
+              showSuccess();
+            } catch (err) {
+              feedback.textContent = "Email: " + email;
+            }
+            document.body.removeChild(tmp);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
