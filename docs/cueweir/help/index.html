@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>CueWeir | Usage guide & privacy policy · 使用指南与隐私政策</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:#080d18;color:#d6e1f1;font:1rem/1.7 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{position:sticky;top:0;background:#0f1729;border-bottom:1px solid #304059}
+nav,main{max-width:49rem;margin:auto;padding:0 1.2rem}
+nav{display:flex;align-items:center;gap:1rem;min-height:3.6rem;font-size:.92rem}
+nav strong{margin-right:auto;color:white}
+a{color:#76e4d0;text-underline-offset:.23em}
+a:hover{color:white}
+article{padding:3rem 0;border-bottom:1px solid #304059}
+small{color:#94b8ff;font-weight:650;letter-spacing:.1em}
+h1,h2,h3{color:#f6f9ff;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3rem);margin:.5rem 0 1.2rem}
+h2{font-size:1.55rem;margin:2.4rem 0 1rem}
+aside h2,h3,section h2{font-size:1.16rem;margin:0 0 .6rem}
+section,aside{background:#121c31;border:1px solid #293954;border-radius:1rem;padding:clamp(1rem,4vw,1.6rem);margin:1rem 0}
+aside{border-left:3px solid #76e4d0}
+p{margin:.65rem 0}
+ol{padding-left:1.55rem}
+li{padding-left:.3rem;margin:.7rem 0}
+li::marker{color:#76e4d0;font-weight:700}
+code{font-size:.94em;color:#b4d2ff}
+:lang(zh-Hans){line-break:strict}
+@media print{header{position:static}body,body *{background:white;color:black}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Language / 语言"><strong>CueWeir</strong><a href="#en">English</a><a lang="zh-Hans" href="#zh">简体中文</a></nav></header>
+<main>
+<article id="en" lang="en">
+<small>WARLINE STUDIO / TOS 7 · Usage guide</small>
+<h1>Sync subtitles to a video</h1>
+<a href="#privacy-en">Privacy policy</a> · <a href="../privacy/#en">Open standalone policy</a>
+<ol>
+<li>Open CueWeir.html locally or launch CueWeir from TOS. Load an SRT or VTT from your device or choose an authorized NAS subtitle. If text looks wrong, try the original encoding. Select a local video for playback.</li>
+<li>If every cue is early by 0.8 seconds, use a shift of +0.800. Negative values advance cues. For a frame rate mismatch, set the subtitle and video rates separately, for example 25 and 24 fps.</li>
+<li>For gradual drift, choose multi-point alignment. Select a cue, seek to the spoken line with the arrow keys and align to the playhead. Repeat near the end. Keep both time columns increasing.</li>
+<li>Check flags and negative times. Save a project to keep edits and any second track, then export a new SRT or VTT. Reselect the video when reopening a project. Each track supports up to 8 MiB and 50,000 cues.</li>
+</ol>
+<aside><h2>NAS setup for administrators</h2>Install the matching package in TOS 7 App Center. The allowlist starts empty. Grant the app account read and traversal only on the required folders. Edit <code>/usr/local/&lt;app-id&gt;/depends/etc/roots.json</code> using <code>cueweir</code> for x86-64 or <code>cueweir-arm64</code> for ARM64. Preserve ownership and permissions. Replace the example path with a real directory without symlinks, then restart the app and open it from the TOS desktop.<p><code>[{"id":"media","label":"Media","path":"/Volume1/Media"}]</code></p></aside>
+<h2 id="privacy-en">CueWeir · Privacy policy</h2>
+<section id="c4-1-en"><h3>1. Retention period</h3>
+<p>The browser holds subtitle text, timing edits and local video access for the open workspace. The NAS lists and reads authorized subtitles on request. It keeps no server-side editing project.</p><p>Saved files and exports stay where you save them until removed. Folder entries persist until an administrator removes them. NAS logs and backups follow the administrator’s rotation and expiry schedules. Support email stays in the support mailbox until deleted in routine cleanup or in response to a deletion request. There is no fixed automatic expiry stated for email. Mail and hosting providers control their own log and backup periods.</p></section>
+<section id="c4-2-en"><h3>2. User rights</h3>
+<p>Review text and times in the editor, correct the cues and save a revised project or export SRT or VTT. Projects can include both subtitle tracks. You can delete saved data and withdraw folder authorization through your NAS administrator. For access, correction, export or deletion of support data, use the address in section 5.</p></section>
+<section id="c4-3-en"><h3>3. Security measures</h3>
+<p>The TOS package uses a dedicated non-root account isolated from personal accounts. The TOS proxy authenticates users and checks app access before forwarding requests over a local Unix socket. The app reads authorized folders only and cannot edit or delete source files through its interface. Apply least privilege. Grant read and traversal only, and limit app access to people allowed to see every listed folder.</p></section>
+<section id="c4-4-en"><h3>4. Third-party sharing</h3>
+<p><b>Local processing.</b> Your device and NAS process files locally. The app does not send files or results to Warline Studio or analytics services.</p><p><b>Documentation.</b> GitHub Pages serves this static page and logs visitor IP addresses for security, even when signed out. This page has no trackers and cannot access your NAS workspace.</p><p><b>Optional support.</b> If you send email, Warline Studio and the email providers involved process your address, message and attachments to handle your request. Redact private names and paths first.</p></section>
+<section id="c4-5-en"><h3>5. Deletion channels</h3>
+<ol>
+<li>Close all editor tabs to discard unsaved edits and release selected media.</li>
+<li>Delete project files and exported SRT or VTT files from the save location and any synced copies you control. Empty the relevant trash after checking its contents. Keep original media separate.</li>
+<li>Ask the administrator to stop the app, remove the folder entry in <code>/usr/local/&lt;app-id&gt;/depends/etc/roots.json</code> (use <code>[]</code> to clear the allowlist), revoke the app account’s share permissions for that folder, then restart and verify the folder is gone.</li>
+<li>For NAS logs, ask the administrator to locate entries by app and time in the system logs. Delete permitted entries and exported log copies. Where selective deletion is unavailable, check the rotation schedule and let protected records and backups expire.</li>
+<li>Email <a href="mailto:warlinestudio@gmail.com">warlinestudio@gmail.com</a> from the original address with subject “CueWeir support data deletion”. Include the earlier subject or date, identify messages and attachments to erase and request confirmation. Do not send credentials or source files. Support cannot delete local NAS data.</li>
+</ol>
+</section>
+</article>
+<article id="zh" lang="zh-Hans">
+<small>WARLINE STUDIO / TOS 7 · 使用指南</small>
+<h1>让字幕与画面同步</h1>
+<a href="#privacy-zh">隐私政策</a> · <a href="../privacy/#zh">单独查看隐私政策</a>
+<ol>
+<li>在本机打开 CueWeir.html 或从 TOS 启动应用。载入本机 SRT、VTT 或从授权的 NAS 目录选择字幕。乱码时尝试原始编码。再选择本机视频预览。</li>
+<li>若全片字幕早了 0.8 秒，选「整体平移」并输入 +0.800。负数表示提前。帧率不同时，选「帧率转换」，分别填写字幕和视频帧率，例如 25 和 24 fps。</li>
+<li>若逐渐失步，选「多点对齐」。点选一句，用左右键找到实际发声时刻，点「对齐到当前播放位置」。在片尾重复操作，两列时间都要递增。</li>
+<li>检查旗标和负时间。保存工程以保留编辑和第二语言字幕，再导出新的 SRT 或 VTT。恢复工程时重新选择视频。每轨最多 8 MiB、50,000 句。</li>
+</ol>
+<aside><h2>管理员配置 NAS 目录</h2>在 TOS 7 应用中心安装对应架构的包。授权清单初始为空。仅授予应用账号进入和读取所需目录的权限。编辑 <code>/usr/local/&lt;app-id&gt;/depends/etc/roots.json</code>，x86-64 的应用 ID 为 <code>cueweir</code>，ARM64 为 <code>cueweir-arm64</code>。保留原属主和权限。将示例路径换成不经过符号链接的真实目录，重启应用后从 TOS 桌面打开。<p><code>[{"id":"media","label":"Media","path":"/Volume1/Media"}]</code></p></aside>
+<h2 id="privacy-zh">CueWeir · 隐私政策</h2>
+<section id="c4-1-zh"><h3>1. 数据保留期限</h3>
+<p>浏览器在工作区打开期间使用字幕正文、时间调整和本机视频。NAS 按请求列出和读取授权字幕，不保存服务端编辑工程。</p><p>保存的文件和导出内容保留在所选位置，直至删除。目录授权持续到管理员移除条目。NAS 日志和备份按管理员的轮转和到期设置保留。支持邮件保留至日常清理或依申请删除为止，未规定固定的自动过期时间。邮件及托管服务商自行规定其日志和备份期限。</p></section>
+<section id="c4-2-zh"><h3>2. 用户权利</h3>
+<p>在编辑器中查看并更正正文和时间，另存工程或导出 SRT、VTT。工程可含两条字幕轨。 你可以删除保存的数据，并通过 NAS 管理员撤回目录授权。如需访问、更正、导出或删除支持数据，请联系第 5 节的邮箱。</p></section>
+<section id="c4-3-zh"><h3>3. 安全措施</h3>
+<p>TOS 版本使用专用非 root 账号，与个人账号隔离。TOS 代理验证身份和应用权限，再通过本地 Unix 套接字转发请求。应用仅读取授权目录，不提供改写或删除源文件的接口。按最小权限原则，仅授予读取和进入权限，只允许有权查看全部已列目录的用户访问应用。</p></section>
+<section id="c4-4-zh"><h3>4. 第三方共享</h3>
+<p><b>本地处理。</b> 文件在设备和 NAS 本地处理。应用不会向 Warline Studio 或分析服务发送文件或结果。</p><p><b>文档访问。</b> GitHub Pages 托管本静态页面，即使未登录也会出于安全目的记录访问者 IP 地址。本页无跟踪器，无法访问 NAS 工作区。</p><p><b>自愿发送支持邮件。</b> 发送邮件后，Warline Studio 和相关邮件服务商会处理邮箱地址、正文和附件以响应请求。请先隐去私人名称和路径。</p></section>
+<section id="c4-5-zh"><h3>5. 数据删除渠道</h3>
+<ol>
+<li>关闭所有编辑页，清除未保存的编辑并释放所选媒体。</li>
+<li>在保存位置删除工程文件和导出的 SRT、VTT 文件及你管理的同步副本。核对内容后清空相应回收站。注意保留原始媒体。</li>
+<li>请管理员停止应用，在 <code>/usr/local/&lt;app-id&gt;/depends/etc/roots.json</code> 中移除对应目录条目（用 <code>[]</code> 清空白名单），撤销应用账号对该共享目录的权限，再重启并确认目录已消失。</li>
+<li>如需清理 NAS 日志，请管理员按应用和时间在系统日志中定位记录，删除允许移除的条目和导出的日志副本。若无法单独删除，请核对轮转计划，等待受保护记录和备份到期。</li>
+<li>从原联系邮箱发送邮件至 <a href="mailto:warlinestudio@gmail.com">warlinestudio@gmail.com</a>，主题写“CueWeir 支持数据删除”。注明原邮件主题或日期、要删除的邮件和附件，并要求回复确认。请勿发送凭据或源文件。支持人员无法代删本地 NAS 数据。</li>
+</ol>
+</section>
+</article>
+</main>
+</body>
+</html>
