@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>ComposeDrift · 使用帮助 / Help</title>
+<style>body{background:#101924;color:#eff7ff;font:17px/1.7 system-ui;margin:4rem auto;padding:0 6%;max-width:46rem;overflow-wrap:anywhere}a,h2{color:#67e5c8}p[lang]{color:#bdcce1}</style>
+<main>michaelwu · ComposeDrift 1.0.0 · 2026-12-30<h1>使用帮助 / Help</h1>
+<h2>准备快照 / Prepare snapshots</h2><p>升级前后分别运行 docker compose config --format json。在可信环境中移除密钥、凭据和敏感路径，环境变量仅保留名称。切勿上传 .env 或 YAML。</p><p lang="en">Run docker compose config --format json for both versions. In a trusted environment remove credentials, secrets and sensitive paths. Keep environment names only. Never upload .env or YAML.</p>
+<h2>对照 / Compare</h2><p>登录 TOS，打开应用，粘贴或选择两份 JSON（每份最多 2 MiB），点击比较。可先用示例练习。</p><p lang="en">Sign in to TOS and open ComposeDrift. Paste or select two JSON files up to 2 MiB each and choose Compare. Try the samples first.</p>
+<h2>审查范围 / Review scope</h2><p>仅比较服务增删、镜像、端口、挂载、网络、重启、健康检查、特权、主机网络、附加能力和环境变量名。健康检查命令变化会标记但内容隐藏。高风险标记仅覆盖新增特权、主机网络及能力。</p><p lang="en">Checks service additions and removals, images, ports, mounts, networks, restart, healthchecks, privilege, host mode, capabilities and environment names. Healthcheck commands are compared but hidden. High risk marks new privilege, host mode and capabilities only.</p>
+<h2>回滚 / Rollback</h2><p>导出 HTML 检查单或 JSON、CSV 报告。升级前保留原配置、镜像摘要和可恢复的备份。应用不会执行升级、回滚或访问 Docker。</p><p lang="en">Export an HTML checklist or JSON or CSV report. Keep original configuration, image digests and tested backups. ComposeDrift never performs upgrades or rollbacks or accesses Docker.</p>
+<a href="../privacy/">隐私政策 / Privacy Policy</a></main></html>
