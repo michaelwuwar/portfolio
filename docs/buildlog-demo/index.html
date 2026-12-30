@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>BuildLog Doctor · Warline Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1018;color:#edf4ff;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1080px;padding:36px 5%;margin:auto}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #2a3547;padding-bottom:18px}
+mark{background:#48ebc1;color:#091923;padding:4px 9px;border-radius:6px;font-weight:900}
+small,b,button,a,summary,.mono{font:600 13px/1.5 Consolas,monospace;letter-spacing:.03em}
+small,p{color:#a8b7cc}h1{letter-spacing:-.05em;font-size:clamp(32px,6vw,55px);margin:32px 0 4px}
+h2{font-size:19px;margin:28px 0 12px}section,details,.metric{background:#121c2a;border:1px solid #29374a;border-radius:12px;padding:20px;margin:12px 0}
+.metric{flex:1;min-width:120px}strong{display:block;font-size:30px}b,a,.accent{color:#48ebc1}
+.BLOCKER{color:#ff849b}.ERROR{color:#ffac82}.WARNING{color:#ffd975}
+button,input,a{color:inherit;border:1px solid #39495f;border-radius:7px;padding:9px 13px;background:#182434}
+button,summary,a{cursor:pointer}button:hover,a:hover,button[aria-pressed=true]{border-color:#48ebc1;color:#48ebc1}
+input[type=search]{flex:1;min-width:130px}summary{overflow-wrap:anywhere}summary span{margin-right:14px}
+pre{font:14px/1.6 Consolas,monospace;background:#090e16;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:7px}
+label{display:block;margin:8px 0}input{accent-color:#48ebc1}label:has(:checked){color:#8f9cb0;text-decoration:line-through}
+.track{flex:1;height:9px;background:#29374a;border-radius:6px;overflow:hidden}.bar{height:100%;background:#6f97ed}
+.phase{width:124px}.duration{width:75px;text-align:right}.timing{margin:10px 0}
+#drop{display:block;border:2px dashed #45617a;padding:62px 10px;text-align:center;cursor:pointer}
+#drop.over,#drop:hover{border-color:#48ebc1}#file{max-width:100%}iframe{width:100%;height:82vh;border:0}
+[hidden]{display:none!important}@media print{details{break-inside:avoid}nav,button{display:none}}
+</style><body><main><header><div><mark>⌁</mark> &nbsp; BuildLog Doctor</div>
+<small>WARLINE STUDIO &nbsp; / &nbsp; OFFLINE</small></header><h1>Unreal Engine 5</h1><small>11 lines · 4 distinct findings · v1.0.0</small><div class="row"><div class="metric BLOCKER"><strong>0</strong><b class="BLOCKER">BLOCKER</b></div><div class="metric ERROR"><strong>3</strong><b class="ERROR">ERROR</b></div><div class="metric WARNING"><strong>1</strong><b class="WARNING">WARNING</b></div></div><h2>Phase timeline</h2><section><b>Longest measured phase · Cook · 82 s</b><div class="row timing mono"><span class="phase">UHT</span><small>L2</small><div class="track"><div class="bar" style="width:4.878048780487805%;"></div></div><span class="duration">4 s</span></div><div class="row timing mono"><span class="phase">Compile</span><small>L3</small><div class="track"><div class="bar" style="width:21.951219512195124%;"></div></div><span class="duration">18 s</span></div><div class="row timing mono"><span class="phase">Link</span><small>L4</small><div class="track"><div class="bar" style="width:7.317073170731708%;"></div></div><span class="duration">6 s</span></div><div class="row timing mono"><span class="phase">Cook</span><small>L5</small><div class="track"><div class="bar" style="width:100.0%;background:#48ebc1"></div></div><span class="duration">82 s</span></div></section><small>Wall time between recognized markers. Overlapping work may share an interval.</small><h2>Diagnostics</h2><nav><input type="search" placeholder="Search diagnostics" aria-label="Search diagnostics"><button data-filter="ALL" aria-pressed="true">ALL</button><button data-filter="BLOCKER" aria-pressed="false">BLOCKER</button><button data-filter="ERROR" aria-pressed="false">ERROR</button><button data-filter="WARNING" aria-pressed="false">WARNING</button><button id="expand">Expand / fold</button><small id="visible"></small></nav><details class="issue" data-level="ERROR" open>
+<summary><span class="ERROR">ERROR</span><span>UE-PACKAGE</span><small>Line 8</small>
+<br>A referenced content package cannot be loaded.</summary><pre>[2026.06.04-09.01.04:000] LogStreaming: Error: Couldn&#x27;t find file for package /Game/Props/Buoy requested by async loading code.</pre>
+<details><summary>Log context · first occurrence</summary><pre>    6  [2026.06.04-09.00.35:000] LogCook: Display: Cooking /Game/Maps/Port
+    7  [2026.06.04-09.00.40:000] LogDerivedDataCache: Warning: Local cache is not writable
+    8  [2026.06.04-09.01.04:000] LogStreaming: Error: Couldn&#x27;t find file for package /Game/Props/Buoy requested by async loading code.
+    9  [2026.06.04-09.01.05:000] LogStreaming: Display: Found 1 dependent packages: /Game/Maps/Port
+   10  [2026.06.04-09.01.16:000] LogShaderCompilers: Error: [SM6] Water.usf(84): error X3004: undeclared identifier &#x27;FoamUV&#x27;</pre></details>
+<h2>Fix checklist</h2><label><input type="checkbox"> Locate the referring asset in Reference Viewer.</label><label><input type="checkbox"> Restore the asset or fix redirectors and verify cook inclusion.</label><div><pre>- Locate the referring asset in Reference Viewer.
+- Restore the asset or fix redirectors and verify cook inclusion.</pre><button class="copy">Copy fix</button></div></details><details class="issue" data-level="ERROR" >
+<summary><span class="ERROR">ERROR</span><span>UE-SHADER</span><small>Line 10</small>
+<br>Shader compilation failed for the selected permutation.</summary><pre>[2026.06.04-09.01.16:000] LogShaderCompilers: Error: [SM6] Water.usf(84): error X3004: undeclared identifier &#x27;FoamUV&#x27;</pre>
+<details><summary>Log context · first occurrence</summary><pre>    8  [2026.06.04-09.01.04:000] LogStreaming: Error: Couldn&#x27;t find file for package /Game/Props/Buoy requested by async loading code.
+    9  [2026.06.04-09.01.05:000] LogStreaming: Display: Found 1 dependent packages: /Game/Maps/Port
+   10  [2026.06.04-09.01.16:000] LogShaderCompilers: Error: [SM6] Water.usf(84): error X3004: undeclared identifier &#x27;FoamUV&#x27;
+   11  [2026.06.04-09.01.51:000] BUILD FAILED</pre></details>
+<h2>Fix checklist</h2><label><input type="checkbox"> Open the first reported shader file and line.</label><label><input type="checkbox"> Check feature level guards and recompile the affected material for the target RHI.</label><div><pre>- Open the first reported shader file and line.
+- Check feature level guards and recompile the affected material for the target RHI.</pre><button class="copy">Copy fix</button></div></details><details class="issue" data-level="WARNING" >
+<summary><span class="WARNING">WARNING</span><span>UE-DDC</span><small>Line 7</small>
+<br>The derived data cache cannot accept new entries.</summary><pre>[2026.06.04-09.00.40:000] LogDerivedDataCache: Warning: Local cache is not writable</pre>
+<details><summary>Log context · first occurrence</summary><pre>    5  [2026.06.04-09.00.29:000] ********** COOK COMMAND STARTED **********
+    6  [2026.06.04-09.00.35:000] LogCook: Display: Cooking /Game/Maps/Port
+    7  [2026.06.04-09.00.40:000] LogDerivedDataCache: Warning: Local cache is not writable
+    8  [2026.06.04-09.01.04:000] LogStreaming: Error: Couldn&#x27;t find file for package /Game/Props/Buoy requested by async loading code.
+    9  [2026.06.04-09.01.05:000] LogStreaming: Display: Found 1 dependent packages: /Game/Maps/Port</pre></details>
+<h2>Fix checklist</h2><label><input type="checkbox"> Check cache permissions and disk capacity.</label><label><input type="checkbox"> Configure a writable local cache and compare the next cook.</label><div><pre>- Check cache permissions and disk capacity.
+- Configure a writable local cache and compare the next cook.</pre><button class="copy">Copy fix</button></div></details><details class="issue" data-level="ERROR" >
+<summary><span class="ERROR">ERROR</span><span>UNCLASSIFIED</span><small>Line 11</small>
+<br>Failure reported without a specific matching signature.</summary><pre>[2026.06.04-09.01.51:000] BUILD FAILED</pre>
+<details><summary>Log context · first occurrence</summary><pre>    9  [2026.06.04-09.01.05:000] LogStreaming: Display: Found 1 dependent packages: /Game/Maps/Port
+   10  [2026.06.04-09.01.16:000] LogShaderCompilers: Error: [SM6] Water.usf(84): error X3004: undeclared identifier &#x27;FoamUV&#x27;
+   11  [2026.06.04-09.01.51:000] BUILD FAILED</pre></details>
+<h2>Fix checklist</h2><label><input type="checkbox"> Inspect earlier diagnostics for the first failing tool.</label><label><input type="checkbox"> Rerun that step with verbose logging and compare its first error.</label><div><pre>- Inspect earlier diagnostics for the first failing tool.
+- Rerun that step with verbose logging and compare its first error.</pre><button class="copy">Copy fix</button></div></details><section style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px"><span style="color:#a8b7cc;font-size:14px">Sample static report generated by BuildLog Doctor (runs 100% offline on your own UE5 / Unity logs, no telemetry).</span><span class="row"><a href="https://warlinestudio.gumroad.com/l/fozbea" target="_blank" rel="noopener">Get offline CLI + local workbench ($9.99)</a><a href="https://michaelwuwar.github.io/portfolio/">Warline Studio</a></span></section><p>Review context before applying changes. Reports may contain project data.</p></main><script>
+const cards=[...document.querySelectorAll('details.issue')], query=document.querySelector('input[type=search]');
+let level='ALL';
+function filter(){
+ for(const c of cards)c.hidden=(level!='ALL'&&c.dataset.level!=level)||!c.textContent.toLowerCase().includes(query.value.toLowerCase());
+ document.querySelector('#visible').textContent=cards.filter(c=>!c.hidden).length+' shown';
+}
+query.oninput=filter;
+for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>{
+ level=b.dataset.filter;
+ for(const t of document.querySelectorAll('[data-filter]'))t.setAttribute('aria-pressed',t==b);
+ filter()
+};
+document.querySelector('#expand').onclick=()=>{
+ const open=cards.some(c=>!c.hidden&&!c.open);
+ for(const c of cards)if(!c.hidden)c.open=open;
+};
+for(const b of document.querySelectorAll('.copy'))b.onclick=async()=>{
+ const s=b.parentNode.querySelector('pre').textContent;
+ try{await navigator.clipboard.writeText(s);b.textContent='Copied'}
+ catch{const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();
+ b.textContent=document.execCommand('copy')?'Copied':'Select text above';t.remove()}
+};
+filter();
+</script></body></html>
